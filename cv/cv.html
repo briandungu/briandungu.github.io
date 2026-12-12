@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Source for public/Brian-Ndungu-CV.pdf. Rebuild the PDF with:  node cv/build.mjs
-  Structure: header, summary, skills, experience, projects, education, achievements, references.
+  Structure: header, summary, skills, experience, projects, education, achievements.
 -->
 <html lang="en">
 <head>
@@ -9,9 +9,9 @@
 <title>Brian Ndung'u · CV</title>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  @page { size: A4; margin: 11mm 15mm 9mm; }
+  @page { size: A4; margin: 10mm 14mm 8mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Public Sans', 'Segoe UI', sans-serif; font-size: 9.5pt; line-height: 1.4; color: #1b1b1f; }
+  body { margin: 0; font-family: 'Public Sans', 'Segoe UI', sans-serif; font-size: 9.1pt; line-height: 1.3; color: #1b1b1f; }
   a { color: inherit; text-decoration: none; }
 
   header { text-align: center; padding-bottom: 8px; border-bottom: 2px solid #1b1b1f; }
@@ -20,10 +20,10 @@
   .contact { font-size: 8.8pt; color: #3c3c42; margin: 0; }
   .contact span + span::before { content: '|'; margin: 0 7px; color: #a0a0a8; }
 
-  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.09em; color: #0a4d9c; margin: 9px 0 4px; padding-bottom: 3px; border-bottom: 1px solid #c9c9cf; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.09em; color: #0a4d9c; margin: 7px 0 3px; padding-bottom: 2px; border-bottom: 1px solid #c9c9cf; }
   p { margin: 0 0 5px; }
 
-  .skills { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; margin: 0; }
+  .skills { display: grid; grid-template-columns: 150px 1fr; gap: 2px 12px; margin: 0; }
   .skills dt { font-weight: 600; }
   .skills dd { margin: 0; color: #2c2c32; }
 
@@ -37,7 +37,7 @@
   .org { font-style: italic; color: #3c3c42; margin: 0 0 2px; }
   .tech { font-size: 8.6pt; color: #55555d; margin: 0 0 2px; }
   ul { margin: 2px 0 0; padding-left: 15px; }
-  li { margin-bottom: 1px; }
+  li { margin-bottom: 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
 </style>
 </head>
@@ -61,26 +61,27 @@
   <p>
     Computer Scientist and polyglot software engineer building across web, mobile, desktop, systems and applied AI,
     choosing the right language and tool for performance, maintainability and architectural fit. My work includes
-    LLM-powered assistants with validated output, machine-learning research with strict out-of-sample testing,
+    LLM-powered assistants with validated output, AI agents that use tools, machine-learning research with strict out-of-sample testing,
     business chatbots, Android and React Native apps, and production web platforms with M-Pesa payments and
-    real-time updates. I work remotely with international clients and teams, and I am comfortable owning a feature
+    real-time updates, shipped through CI/CD with automated tests. I work remotely with international clients and teams, and I am comfortable owning a feature
     from requirements to release.
   </p>
 
   <h2>Technical Skills</h2>
   <dl class="skills">
-    <dt>Programming languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, C, C++, SQL and PL/pgSQL, PHP, Prolog, HTML/CSS, Bash, PowerShell</dd>
-    <dt>Engineering</dt><dd>Systems design, software architecture, software infrastructure, full-stack development, technical support</dd>
-    <dt>AI and machine learning</dt><dd>LLM integration (Claude, GPT-OSS, Llama), prompt engineering, structured and validated model output, AI agents and tool use, LightGBM, pandas, feature engineering, backtesting and walk-forward validation, model evaluation, rule-based expert systems</dd>
-    <dt>Automation</dt><dd>AI chatbots on the WhatsApp Cloud API, webhook-driven workflows, data pipelines and scheduled jobs, CI/CD with GitHub Actions, browser test automation with Playwright</dd>
-    <dt>Mobile development</dt><dd>Android (Kotlin, Jetpack Compose, Java), React Native with Expo and Expo Router, signed APK releases with EAS Build, secure on-device storage (Android Keystore)</dd>
-    <dt>Web development</dt><dd>React, Next.js, Astro, Tailwind CSS, Spring Boot, FastAPI, Flask, Node.js with Express, WebSockets</dd>
-    <dt>Databases</dt><dd>PostgreSQL, MySQL, SQLite, TiDB, Supabase, schema design, row-level security, migrations (Flyway, Alembic, Prisma)</dd>
-    <dt>Cloud and DevOps</dt><dd>Docker, GitHub Actions, Render, Netlify, Vercel, GitHub Pages, Linux, Nginx</dd>
-    <dt>Security</dt><dd>JWT and role-based access, TOTP two-factor sign-in, CSRF protection, rate limiting, encryption of stored secrets, audit logging</dd>
-    <dt>Integrations</dt><dd>M-Pesa Daraja (STK Push), WhatsApp Cloud API, Google Sign-In, Binance market data, transactional email</dd>
-    <dt>Systems and desktop</dt><dd>C and C++ systems programming, OpenGL graphics, JavaFX desktop apps, Linux</dd>
-    <dt>Testing and process</dt><dd>JUnit, pytest, Vitest, Playwright, Git, code review, Agile delivery</dd>
+    <dt>Programming languages</dt><dd>Python, Java, Kotlin, TypeScript, JavaScript, Go, Swift, Dart, C#, C, C++, SQL and PL/pgSQL, PHP, Bash, PowerShell, HTML/CSS, Prolog</dd>
+    <dt>AI and machine learning</dt><dd>LLM APIs (OpenAI, Claude, Gemini, Groq), LangChain, LangGraph, AI agents and tool use (MCP), RAG with vector databases (pgvector, Pinecone), Hugging Face, PyTorch, TensorFlow, scikit-learn, LightGBM, pandas, NumPy, OpenCV, prompt engineering, structured output, model evaluation, walk-forward validation</dd>
+    <dt>Back end</dt><dd>Node.js (Express, NestJS), Spring Boot (Security, Data JPA, Hibernate), FastAPI, Django, Flask, .NET, REST, GraphQL, gRPC, WebSockets, microservices, event-driven systems (Kafka, RabbitMQ)</dd>
+    <dt>Front end</dt><dd>React, Next.js, TypeScript, Vue, Angular, Svelte, Redux, TanStack Query, Tailwind CSS, Sass, Material UI, Three.js, WebGL, Vite, Astro, accessibility (WCAG 2.2)</dd>
+    <dt>Mobile development</dt><dd>Android (Kotlin, Jetpack Compose), iOS (Swift, SwiftUI), Flutter, React Native with Expo, signed releases with EAS Build</dd>
+    <dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, DynamoDB, SQLite, Firebase, Supabase, TiDB; data modelling, query tuning, row-level security, migrations (Flyway, Alembic, Prisma)</dd>
+    <dt>Cloud and DevOps</dt><dd>AWS, Microsoft Azure, Google Cloud, Docker, Kubernetes, Terraform, Ansible, CI/CD (GitHub Actions, GitLab CI, Jenkins), Nginx, Linux, Prometheus, Grafana, OpenTelemetry; hosting on Vercel, Netlify, Cloudflare, Render, Heroku, Neon and GitHub Pages</dd>
+    <dt>Automation</dt><dd>n8n, Zapier, Make, Apache Airflow, webhook-driven workflows, scheduled jobs, WhatsApp Cloud API bots</dd>
+    <dt>Security</dt><dd>OAuth 2.0, JWT and role-based access, TOTP two-factor sign-in, OWASP Top 10, envelope encryption (AES-256-GCM), CSRF protection, rate limiting, audit logging</dd>
+    <dt>Payments and integrations</dt><dd>M-Pesa Daraja (STK Push), Stripe, WhatsApp Cloud API, Google Sign-In, transactional email</dd>
+    <dt>Testing</dt><dd>JUnit, Mockito, pytest, Jest, Vitest, Cypress, Selenium, Playwright; unit, integration and end-to-end testing</dd>
+    <dt>Engineering practice</dt><dd>System design, software architecture, clean architecture, Agile and Scrum, test-driven development, code review, Git, technical documentation</dd>
+    <dt>Systems and desktop</dt><dd>C and C++ systems programming, OpenGL graphics, JavaFX desktop apps</dd>
   </dl>
 
   <h2>Professional Experience</h2>
@@ -91,6 +92,14 @@
       <li>Design, build and maintain backend services and web applications for client projects.</li>
       <li>Implement authentication, role-based access and data protection across client systems.</li>
       <li>Ship through code review, automated tests and containerised deployments, working asynchronously with a UK-based team.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-head"><strong>Founder and Lead Engineer</strong><span class="when">2026 – Present</span></div>
+    <p class="org">DevApex Technologies, Nairobi</p>
+    <ul>
+      <li>Founding a software company that builds custom software, automation, data and AI, security and cloud solutions for Kenyan organisations.</li>
+      <li>Designed and built the company website (Next.js 16, TypeScript, WebGL motion) with server-validated quote forms, a PostgreSQL lead store and email alerts.</li>
     </ul>
   </div>
   <div class="job">
@@ -145,10 +154,11 @@
     </ul>
   </div>
   <div class="job">
-    <div class="job-head"><strong>Orchestrator · multi-provider AI app for Android</strong><span class="when">In progress</span></div>
-    <p class="tech">Kotlin, Jetpack Compose, Python, FastAPI, PostgreSQL</p>
+    <div class="job-head"><strong>Orchestrator · AI agents and automations for Android</strong><span class="when">Android APK · v1.0</span></div>
+    <p class="tech">Kotlin, Jetpack Compose, Python, FastAPI, LangGraph, MCP, PostgreSQL, Docker, GitHub Actions</p>
     <ul>
-      <li>Chat with models from several AI providers using your own keys, with streamed replies; keys encrypted server-side and sessions in the Android Keystore. Agents and automations next.</li>
+      <li>One app for Claude, ChatGPT and Gemini on the user's own keys: streaming chat, side-by-side model comparison, and LangGraph agents that use MCP tools with approval steps, token budgets and agent teams.</li>
+      <li>Automations run on a schedule or from a secret webhook; keys use per-key AES-256-GCM envelope encryption, backed by 474 API tests and 116 Android unit tests.</li>
     </ul>
   </div>
   <div class="job">
@@ -186,7 +196,5 @@
     <li>Ten-plus public and private projects on GitHub spanning AI, mobile, web, desktop and algorithms.</li>
   </ul>
 
-  <h2>References</h2>
-  <p>Available on request.</p>
 </body>
 </html>
