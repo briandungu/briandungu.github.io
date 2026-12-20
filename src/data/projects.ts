@@ -744,7 +744,7 @@ export const projects: Project[] = [
     repos: [{ label: 'Source', href: gh('kjsea-placement-finder'), private: true }],
     image: {
       src: '/img/njia.webp',
-      alt: 'Njia home page with the headline "Grade 10, made clear." beside a path from KJSEA results to Grade 10, and a banner showing the days left until reporting',
+      alt: 'Njia home page with the headline "Grade 10, made clear." beside a path that runs from KJSEA results through a pathway, a subject combination and 8 schools to Grade 10',
     },
     disclaimer:
       'An independent guide, not an official Ministry of Education or KNEC system. Selection and placement happen only on the official portal, through the junior school.',
