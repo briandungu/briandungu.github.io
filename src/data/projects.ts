@@ -669,6 +669,59 @@ export const projects: Project[] = [
     ],
   },
 
+  {
+    slug: 'hollow-song',
+    category: 'Game · Web Audio',
+    blurb: 'A browser game set in pitch-black caves where you only see by singing, while blind creatures hunt you by sound. Every cave is generated, and every sound is synthesised live.',
+    name: 'Hollow Song',
+    tagline: 'An echolocation game for the browser',
+    kind: 'Game',
+    status: 'live',
+    role: 'Sole developer: game design, code, sound and level generation',
+    stack: ['JavaScript', 'Canvas 2D', 'Web Audio API', 'Service Worker', 'Node.js', 'GitHub Actions'],
+    summary:
+      'An original stealth and exploration game. The caves are dark, and singing sends out an echo that outlines the walls for a moment. Blind creatures called Hushers hunt by sound, so every song that shows you the way also tells them where you are. Players follow chiming notes by ear, throw pebbles as decoys and use crystals that repeat their song from across the cave. It has a ten-level story mode, an endless mode with a high score, and a daily cave that is the same for everyone. It runs on desktop and phones, works with a keyboard, mouse, touch screen or gamepad, and can be installed to play offline.',
+    highlights: [
+      'Echoes are real ray casts: each song fires up to 640 rays through the cave grid, and walls light up the moment the expanding wavefront reaches them.',
+      'Caves are generated from a seed with cellular automata, and every one is checked so that all notes and the exit can be reached without stepping on thorns.',
+      'There are no image or audio files. Every visual is drawn in code and every sound, including the cave reverb, is synthesised in the browser.',
+    ],
+    live: 'https://briandungu.github.io/hollow-song/',
+    liveLabel: 'Play the game',
+    noSleepNote: true,
+    repos: [{ label: 'Source', href: gh('hollow-song') }],
+    image: {
+      src: '/img/hollow-song.webp',
+      alt: 'Hollow Song title screen: the glowing title over a dark cave whose walls are traced in blue echo lines, with Journey, Endless Descent, Daily Echo, How to Play and Settings buttons',
+    },
+    sections: [
+      {
+        heading: 'What I built',
+        points: [
+          'Journey mode: ten depths with a short story, new mechanics introduced one at a time, and up to three stars per depth.',
+          'Endless Descent, where caves grow larger and more hunters appear with each depth, and Daily Echo, the same cave for every player each day with a result to share.',
+          'Husher AI that wanders, investigates noises, searches and chases, hears sounds by loudness and distance, and finds its way around walls with path finding.',
+          'A melody for every cave: each note collected fills in the tune, and songs sound hollow until the whole melody is found.',
+          'Calm mode with no enemies for children or relaxed play, plus high contrast, longer echoes and reduced motion. Key moments also show on screen, such as a note found or a pulsing red edge when a Husher closes in.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'I wanted a game where seeing and being heard are the same action. A short song is safe but shows little; a long, loud song lights whole halls but carries far. That one trade-off drives every decision the player makes.',
+          'Hushers are never drawn directly. Players only see a fading image of where one was when the echo touched it, and a heartbeat speeds up as one gets close, so the tension comes from sound rather than from what is on screen.',
+          'There is no framework and no build step. The game is plain JavaScript modules, so it loads quickly on slow connections and keeps running smoothly on phones.',
+        ],
+      },
+      {
+        heading: 'Testing and hosting',
+        body: [
+          'An automated test generates about 500 caves across every mode and checks each one for fairness. It runs on GitHub Actions after every push. The game is hosted on GitHub Pages, and a service worker keeps it playable offline.',
+        ],
+      },
+    ],
+  },
+
   // More projects
   {
     slug: 'school-records',
