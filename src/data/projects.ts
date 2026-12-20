@@ -722,6 +722,60 @@ export const projects: Project[] = [
     ],
   },
 
+  {
+    slug: 'njia',
+    category: 'Education · Maps',
+    blurb: 'A guide for Grade 9 learners in Kenya and their parents: what the new KJSEA grades mean, the three senior school pathways, and a map of over 7,000 secondary schools. In English and Kiswahili.',
+    name: 'Njia',
+    tagline: 'Grade 10 placement, explained for Kenyan families',
+    kind: 'Website',
+    status: 'live',
+    role: 'Sole developer: research, design, data, code and hosting',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Motion', 'MapLibre GL', 'Node.js'],
+    summary:
+      'Kenya replaced the 8-4-4 system with Competency-Based Education, and the first Grade 9 learners moved to senior school in 2026. Many parents read a result of EE as a fail, when it is the top level, and few knew how the new C1 to C4 school clusters or the three pathways work. Njia explains all of it in plain English and Kiswahili. Learners enter their KJSEA levels and see total points and which pathway their strengths suit, browse all 511 official subject combinations, find schools on a map sorted by distance from home, and plan their eight school choices against the Ministry\'s rules. Nothing a family types leaves their phone.',
+    highlights: [
+      'A results calculator that turns the eight KJSEA levels into points, shows how each pathway fits, and explains how the 60/20/20 weighting of KJSEA, school assessments and KPSEA works.',
+      'A map of 7,073 secondary schools, which I extracted from the Ministry of Education school census by decoding its public vector map tiles.',
+      'A plan that checks the selection rules live: one pathway, three schools from C1, two from C2, two from C3 and one from C4, a backup combination on the same pathway, and warnings for a school of the wrong gender or a day school far from home.',
+    ],
+    live: 'https://njia-kenya.netlify.app',
+    noSleepNote: true,
+    repos: [{ label: 'Source', href: gh('kjsea-placement-finder'), private: true }],
+    image: {
+      src: '/img/njia.webp',
+      alt: 'Njia home page with the headline "Grade 10, made clear." beside a path from KJSEA results to Grade 10, and a banner showing the days left until reporting',
+    },
+    disclaimer:
+      'An independent guide, not an official Ministry of Education or KNEC system. Selection and placement happen only on the official portal, through the junior school.',
+    sections: [
+      {
+        heading: 'What I built',
+        points: [
+          'A results decoder and calculator for all nine KJSEA subjects, with a plain-words summary and a printable result.',
+          'A six-question interest check and a searchable list of all 511 subject combinations from the Ministry\'s 2026 list, with careers each subject can lead to.',
+          'A schools map with filters for county, girls, boys or mixed, and public or private, plus the distance from home and directions to each school.',
+          'A placement plan with a fee estimate, a printable sheet for the visit to the junior school, and the Ministry\'s steps for changing a selection.',
+          'A help page for when placement goes wrong: pick the problem, get the steps, and send a ready-made note by WhatsApp or copy it.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'Parents kept asking for cut-off points for each school cluster, but neither KNEC nor the Ministry has published any. Rather than invent numbers, the site says so clearly and explains what actually decides placement.',
+          'There is no public list of which cluster each school belongs to, so every school links to the official portal, and families choose the cluster as they add the school to their plan.',
+          'Everything a family enters stays in the browser. There are no accounts and no server, which suits a tool that holds a child\'s results.',
+        ],
+      },
+      {
+        heading: 'Testing and hosting',
+        body: [
+          'I checked every page and the main flows in a headless browser at desktop and phone sizes, in both languages. The site is a static export hosted on Netlify with a strict Content Security Policy, and the map runs on free OpenStreetMap tiles.',
+        ],
+      },
+    ],
+  },
+
   // More projects
   {
     slug: 'school-records',
