@@ -776,18 +776,61 @@ export const projects: Project[] = [
     ],
   },
 
-  // More projects
   {
     slug: 'school-records',
+    category: 'Education · Records',
+    blurb: 'Students, staff, registers, marks, report cards and fees for a school, in the browser and on the desktop. Try it as the principal, the bursar or a teacher.',
     name: 'School Record Management',
-    tagline: 'Desktop app for running a school',
-    kind: 'Desktop app',
-    status: 'complete',
-    stack: ['Java 21', 'JavaFX 21', 'PostgreSQL', 'Maven', 'JUnit 5'],
+    tagline: 'Runs a school\'s records, from registers to fee receipts',
+    kind: 'Web and desktop app',
+    status: 'live',
+    role: 'Sole developer',
+    stack: ['Java 21', 'Spring Boot 4', 'Spring Security', 'Thymeleaf', 'JavaFX 21', 'PostgreSQL', 'Docker', 'JUnit 5', 'GitHub Actions'],
     summary:
-      'Students, staff, attendance, marks, report cards and fees, with admin and teacher logins. Version 2 moved fees to invoices and payments, with a database upgrade that runs in one transaction.',
+      'A school runs its records from one system: admissions and class lists, teachers and subjects, daily registers, mark sheets and report cards, and fees from billing a whole class to printing the receipt. The principal, the bursar and each teacher see only what their role allows, and a teacher can enter marks only for the subjects they teach. It runs in the browser on computers and phones, and as a desktop application. Both share the same business rules and the same PostgreSQL database, so a rule added once holds everywhere.',
+    highlights: [
+      'Fees work like a ledger: invoices, M-Pesa, bank and cash receipts, partial payments, balances owed and voided receipts with a reason, all numbered without gaps or duplicates.',
+      'Every change is written to an audit log that the database itself refuses to edit or delete.',
+      'The live demo rebuilds a made-up Kenyan secondary school every night, and refuses to run on a database that holds real accounts.',
+    ],
+    live: 'https://schoolms-demo-2161.onrender.com',
+    liveLabel: 'Try the demo',
     repos: [{ label: 'Source', href: gh('SchoolRecordManagementSystem'), private: true }],
+    image: {
+      src: '/img/school-records.webp',
+      alt: 'School dashboard for the demo Kilele Hills Secondary School: student, teacher and fee totals, charts of students by class and fees collected by month, and the latest announcements',
+    },
+    disclaimer: 'Kilele Hills Secondary is a made-up school, and every record in the demo is sample data.',
+    sections: [
+      {
+        heading: 'What I built',
+        points: [
+          'Student and teacher records, class promotion at the end of the year, and subjects linked to the teachers who teach them.',
+          'Daily registers with present, late, absent and excused, and attendance summaries for any class and date range.',
+          'Mark sheets for CATs, mid-terms and end-of-term exams, graded on the school\'s own scale, with class positions and report cards as PDF.',
+          'Fees: a fee structure per class and term, one-click billing, receipts by M-Pesa, bank transfer or cash, statements, and a list of who still owes.',
+          'Administration: user accounts, school settings, announcements for staff, and CSV exports.',
+        ],
+      },
+      {
+        heading: 'Decisions worth explaining',
+        body: [
+          'Rules live in shared services, not in the screens. Each service checks the signed-in role before it reads or changes anything, so the web and desktop apps cannot disagree and a hidden button is never the only protection.',
+          'Sign-in is built for a school office: passwords are hashed with bcrypt, an account locks for 15 minutes after five wrong attempts, one address trying many usernames is slowed down, sessions end after 15 idle minutes, and changing a password signs out every other device.',
+          'Version 2 moved fees from one row per payment to invoices and payments. The upgrade runs in a single transaction and keeps the original rows, so a school can upgrade without losing any history.',
+          'The public demo signs visitors in with one click and switches off password and account changes, so the next visitor always finds it working.',
+        ],
+      },
+      {
+        heading: 'Testing and hosting',
+        body: [
+          'The automated tests start a real, throwaway PostgreSQL and drive the web app the way a browser does, including its CSRF and session protections. GitHub Actions runs them, with the desktop screens, on every push. The demo runs in Docker on Render with a Neon PostgreSQL database, behind a strict Content Security Policy with no scripts at all.',
+        ],
+      },
+    ],
   },
+
+  // More projects
   {
     slug: 'expert-system',
     name: 'Expert Diagnostic System',
